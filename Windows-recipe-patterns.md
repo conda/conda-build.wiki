@@ -85,13 +85,13 @@ for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info
 
 Visual Studio 2008 did not include stdint.h.  You can download them using:
 
-        curl -O http://msinttypes.googlecode.com/svn/trunk/stdint.h
+    curl -O http://msinttypes.googlecode.com/svn/trunk/stdint.h
 
 Note that you need curl as a build-time requirement for this to work.
 
 Finally, copy this downloaded file wherever your recipe looks for include files.  For example, if your source code working folder has an include folder:
 
-        copy stdint.h %SRC_DIR%\include\stdint.h
+    copy stdint.h %SRC_DIR%\include\stdint.h
 
 ## Duplicate stdint.h symbols
 
