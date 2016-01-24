@@ -95,7 +95,7 @@ Finally, copy this downloaded file wherever your recipe looks for include files.
 
 ## Duplicate stdint.h symbols
 
-Very related to above.  Many recipes compensate for the lack of stdint.h by including their own definitions.  Where recipes do not limit the scope correctly, these symbols conflict with those that Microsoft provides, and you need to fix the includes to avoid duplicate symbols.  
+Very related to above.  Many recipes compensate for the lack of stdint.h by including their own definitions.  Where recipes do not limit the scope correctly, these symbols conflict with those that Microsoft provides (starting with VS 2010), and you need to fix the includes to avoid duplicate symbols.  
 
 The preprocessor lines where stdint.h is should be:
 
