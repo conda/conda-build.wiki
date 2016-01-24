@@ -70,3 +70,13 @@ You don't actually need solution files for each different VS version you want.  
 devenv.exe FreeImage.2008.sln /Upgrade
 msbuild FreeImage.2008.sln /property:Configuration=Release /property:Platform=%ARCH%
 ```
+
+## Passing data from Python to your build script
+
+It is sometimes helpful to pass characteristics about your Python environment that Conda-build does not make available as an environment variable.  You can obtain these values by executing print statements:
+
+```
+for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info.major)"') DO SET PY_MAJOR=%%A
+
+for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info.minor)"') DO SET PY_MINOR=%%A
+```
