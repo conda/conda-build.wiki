@@ -80,3 +80,31 @@ for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info
 
 for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info.minor)"') DO SET PY_MINOR=%%A
 ```
+
+## Missing stdint.h
+
+Visual Studio 2008 did not include stdint.h.  You can download them using:
+
+```
+curl -O http://msinttypes.googlecode.com/svn/trunk/stdint.h
+```
+
+Note that you need curl as a build-time requirement for this to work.
+
+Finally, copy this downloaded file wherever your recipe looks for include files.  For example, if your source code working folder has an include folder:
+
+copy stdint.h %SRC_DIR%\include\stdint.h
+
+## Duplicate stdint.h symbols
+
+Very related to above.  Many recipes compensate for the lack of stdint.h by including their own definitions.  Where recipes do not limit the scope correctly, these symbols conflict with those that Microsoft provides, and you need to fix the includes to avoid duplicate symbols.  
+
+The preprocessor lines where stdint.h is should be:
+
+```
+#if defined(_MSC_VER) && _MSC_VER >= 1600
+#include "stdint.h"
+#else
+#include "<internal library stdint definitions>"
+#endif
+```
