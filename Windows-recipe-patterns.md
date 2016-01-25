@@ -1,6 +1,6 @@
 # Building blocks for Windows recipes
 
-Building things on Windows can be a little bit tricky and annoying because there are 3 different compilers to contend with (VS 2008 for Py 2.7-Py3.2, VS 2010 for Py 3.3-Py3.4, and VS 2015 for Py 3.5+).  Hopefully the patterns here help you get started faster.
+Building things on Windows can be tricky because there are 3 different compilers to contend with (VS 2008 for Py 2.7-Py3.2, VS 2010 for Py 3.3-Py3.4, and VS 2015 for Py 3.5+).  Hopefully the patterns below will help you get started faster.
 
 ## Checking for 32-bit or 64-bit
 
@@ -16,11 +16,11 @@ if "%ARCH%" == "64" (
 
 ## Using CMake with Visual Studio
 
-You have at least 2 options using CMake with Visual Studio.  
+There are at least two options using CMake with Visual Studio: NMake makefiles, and version-specific solution files.  
 
 ### NMake makefiles
 
-Visual Studio includes a tool called NMake that is much like Make on Linux/Mac.  CMake can output NMake makefiles.  These makefiles are compiled with whatever compiler is active for conda-build.  This means no additional configuration for you to support multiple Python platforms.
+Visual Studio includes a tool called NMake that is much like Make on Linux and OS X.  CMake can output NMake makefiles.  These makefiles are compiled with whatever compiler is active for conda-build.  This means no additional configuration is necessary for you to support multiple Python platforms.
 
 ```
 cmake -G "NMake Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%LIBRARY_PREFIX% ..\
@@ -29,7 +29,9 @@ cmake --build . --target INSTALL --config Release
 
 ### Version-specific solution files
 
-The downside of NMake is that it does not build in parallel, and there are occasionally strange corner cases that prevent it from working.  If you're having problems with it, try generating version-specific solution files instead.  This is more complicated in terms of bld.bat file, but perhaps simpler from the standpoint of taking the path more traveled.
+The downside of using NMake is that it does not build in parallel, and there are occasionally strange corner cases that prevent it from working.  
+
+If you have problems using NMake, try generating version-specific solution files instead.
 
 ```
 REM write a temporary batch file to map cl.exe version to visual studio version
@@ -64,7 +66,7 @@ cmake --build . --target INSTALL --config Release
 
 ## Updating older .sln files
 
-You don't actually need solution files for each different VS version you want.  Instead, you can take a VS 2008 solution and update it as necessary.
+It is not necessary to create solution files for each different VS version you want.  Instead, you can take a VS 2008 solution and update it as necessary.
 
 ```
 devenv.exe FreeImage.2008.sln /Upgrade
@@ -73,7 +75,7 @@ msbuild FreeImage.2008.sln /property:Configuration=Release /property:Platform=%A
 
 ## Passing data from Python to your build script
 
-It is sometimes helpful to pass characteristics about your Python environment that Conda-build does not make available as an environment variable.  You can obtain these values by executing print statements:
+It can be helpful to pass characteristics about your Python environment that Conda-build does not make available as an environment variable. Obtain these values by executing print statements:
 
 ```
 for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info.major)"') DO SET PY_MAJOR=%%A
@@ -95,7 +97,7 @@ Finally, copy this downloaded file wherever your recipe looks for include files.
 
 ## Duplicate stdint.h symbols
 
-Very related to above.  Many recipes compensate for the lack of stdint.h by including their own definitions.  Where recipes do not limit the scope correctly, these symbols conflict with those that Microsoft provides (starting with VS 2010), and you need to fix the includes to avoid duplicate symbols.  
+Very similar to missing stdint.h above.  Many recipes compensate for the lack of stdint.h by including their own definitions.  If a recipe does not limit the scope correctly, these symbols conflict with those that Microsoft provides (starting with VS 2010). To avoid duplicate symbols, fix the includes.  
 
 The preprocessor lines where stdint.h is should be:
 
