@@ -83,6 +83,24 @@ for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info
 for /f "delims=" %%A in ('%PREFIX%\python -c "import sys; print(sys.version_info.minor)"') DO SET PY_MINOR=%%A
 ```
 
+## Downloading files in addition to any source download
+
+Conda build takes care of downloading the source you specify in meta.yaml, but what if you need something more?  The answer is to include curl as a build-time requirement, then use it in bld.bat.
+
+In meta.yaml:
+
+```
+requirements:
+    build:
+        - curl
+```
+
+In bld.bat:
+
+    curl -O http://www.example.com/test_file.h
+
+This saves that file with its name into the local folder (the work folder).  More examples of downloading files with curl are at: http://www.compciv.org/recipes/cli/downloading-with-curl/
+
 ## Missing stdint.h
 
 Visual Studio 2008 did not include stdint.h.  You can download them using:
