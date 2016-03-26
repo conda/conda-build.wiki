@@ -133,16 +133,18 @@ As of Windows Vista or 7, Windows employs name heuristics and requires elevation
 
 To make your program not require elevation, you can either create a manifest file with the following contents:
 
-> <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
->     <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
->     <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
->         <security>
->             <requestedPrivileges>
->                 <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
->             </requestedPrivileges>
->         </security>
->     </trustInfo>
-> </assembly>
+```
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+    <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+        <security>
+            <requestedPrivileges>
+                <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+            </requestedPrivileges>
+        </security>
+    </trustInfo>
+</assembly>
+```
 
 named ```<your_program>.exe.manifest``` - and place it alongside your exe.
 
