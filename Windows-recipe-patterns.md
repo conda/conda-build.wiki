@@ -126,3 +126,28 @@ The preprocessor lines where stdint.h is should be:
 #include "<internal library stdint definitions>"
 #endif
 ```
+
+## Elevation problems
+
+As of Windows Vista or 7, Windows employs name heuristics and requires elevation, even when programs shouldn't normally require elevation.  There are more details at http://superuser.com/questions/102975/how-to-tell-windows-7-that-an-application-does-not-need-to-run-with-admin-rights
+
+To make your program not require elevation, you can either create a manifest file with the following contents:
+
+> <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+>     <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+>     <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+>         <security>
+>             <requestedPrivileges>
+>                 <requestedExecutionLevel level="asInvoker" uiAccess="false"/>
+>             </requestedPrivileges>
+>         </security>
+>     </trustInfo>
+> </assembly>
+
+named ```<your_program>.exe.manifest``` - and place it alongside your exe.
+
+You can also embed this manifest into your exe, so that you don't have to ship the manifest file with your application:
+
+    mt.exe -nologo -manifest "%RECIPE_DIR%\<your_manifest_file.manifest>" -updateresource:"<your_program>.exe;#1"
+
+If, after all this, your program still requires elevation, it is because your program is performing operations that require elevation.  There is no way around it.  There are sometimes flags you can pass to your program to disable those functions.  For example, cygwin's installer takes the -B flag to disable these kinds of operations: https://cygwin.com/ml/cygwin-apps/2013-11/msg00019.html
