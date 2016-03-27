@@ -153,3 +153,20 @@ You can also embed this manifest into your exe, so that you don't have to ship t
     mt.exe -nologo -manifest "%RECIPE_DIR%\<your_manifest_file.manifest>" -updateresource:"<your_program>.exe;#1"
 
 If, after all this, your program still requires elevation, it is because your program is performing operations that require elevation.  There is no way around it.  There are sometimes flags you can pass to your program to disable those functions.  For example, cygwin's installer takes the -B flag to disable these kinds of operations: https://cygwin.com/ml/cygwin-apps/2013-11/msg00019.html
+
+## Checksum validation in bat scripts
+
+The main download of a conda recipe may not include everything you need.  If you need to download additional files in the recipe, you should add curl to your build requirements, and download the file(s) you need.  However, it is still good to calculate a signature of any file you download, to ensure that it is what you think it is.
+
+```
+set HASH_TYPE=<hash_type (supported types: MD2 MD4 MD5 SHA1 SHA256 SHA384 SHA512)>
+set HASH=<your_hash>
+set FILENAME=<your_filename>
+
+curl -L <your_url -o %FILENAME%
+set command="if ( $($(CertUtil -hashfile %FILENAME% %HASH_TYPE%)[1] -replace ' ','') -eq '%HASH%' ) { echo '%FILENAME% download ok' } else {echo '%FILENAME% checksum bad.  Has it changed/been updated?' -and exit 1}"
+powershell -Command %command%
+if errorlevel 1 exit 1
+```
+
+This example is largely derived from http://superuser.com/a/898377/184799
