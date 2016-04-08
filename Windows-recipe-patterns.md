@@ -64,6 +64,8 @@ cmake --build . --target INSTALL --config Release
   exit /B
 ```
 
+**Note:** If you are using the 'Microsoft Visual C++ Compiler for Python 2.7', you will not be able to use the Visual Studio generator in CMake. This is due to the fact that CMake expects either msbuild or devenv to exist, and the Python 2.7 Compiler tools do not contain either of these. If this is the case, we suggest you try NMake.
+
 ## Updating older .sln files
 
 It is not necessary to create solution files for each different VS version you want.  Instead, you can take a VS 2008 solution and update it as necessary.
