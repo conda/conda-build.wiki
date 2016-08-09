@@ -39,6 +39,7 @@ Sources:
     - Web install: https://www.microsoft.com/en-us/download/details.aspx?id=8279
     - ISO: https://www.microsoft.com/en-us/download/details.aspx?id=8442
     - Has issues with VS 2010 runtimes being already installed.  Follow [directions at Python wiki](https://wiki.python.org/moin/WindowsCompilers#Microsoft_Visual_C.2B-.2B-_10.0_standalone:_Windows_SDK_7.1_.28x86.2C_x64.2C_ia64.29) carefully.
+    - Setuptools does not know how to use this.  Conda-build has special logic for running setenv.cmd, instead of vcvarsall.bat.  It would be nice to submit this upstream at some point.
 
 ## Python 3.5+: VS 2015 / VS version 14 / cl.exe version 19
 
