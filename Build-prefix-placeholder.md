@@ -1,1 +1,0 @@
-XXX TODO: provide info on why this page exists.
