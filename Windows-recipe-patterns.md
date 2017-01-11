@@ -31,40 +31,22 @@ cmake --build . --target INSTALL --config Release
 
 The downside of using NMake is that it does not build in parallel, and there are occasionally strange corner cases that prevent it from working.  
 
-If you have problems using NMake, try generating version-specific solution files instead.
+If you have problems using NMake, try generating version-specific solution files instead.  Conda-build sets the appropriate CMAKE_GENERATOR string for you, so you just need to use that variable.
 
 ```
-REM write a temporary batch file to map cl.exe version to visual studio version
-echo @echo 15=9 2008> msvc_versions.bat
-echo @echo 16=10 2010>> msvc_versions.bat
-echo @echo 19=14 2015>> msvc_versions.bat
-
-REM Run cl.exe to find which version our compiler is
-for /f "delims=" %%A in ('cl /? 2^>^&1 ^| findstr /C:"Version"') do set "CL_TEXT=%%A"
-FOR /F "tokens=1,2 delims==" %%i IN ('msvc_versions.bat') DO echo %CL_TEXT% | findstr /C:"Version %%i" > nul && set VSTRING=%%j && goto FOUND
-EXIT 1
-:FOUND
-
-if "%ARCH%" == "64" (
-   set "VSTRING=%VSTRING%Win64"
-)
-
-REM Trim trailing whitespace that may prevent CMake from finding which generator to use
-call :TRIM VSTRING %VSTRING%
-
-cd build
-
-cmake -G "Visual Studio %VSTRING%" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%LIBRARY_PREFIX% ..
+cmake -G %CMAKE_GENERATOR% -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=%LIBRARY_PREFIX% ..
 cmake --build . --target INSTALL --config Release
- 
-:TRIM
-  SetLocal EnableDelayedExpansion
-  set Params=%*
-  for /f "tokens=1*" %%a in ("!Params!") do EndLocal & set %1=%%b
-  exit /B
 ```
 
 **Note:** If you are using the 'Microsoft Visual C++ Compiler for Python 2.7', you will not be able to use the Visual Studio generator in CMake. This is due to the fact that CMake expects either msbuild or devenv to exist, and the Python 2.7 Compiler tools do not contain either of these. If this is the case, we suggest you try NMake.
+
+## Visual studio version numbers
+
+Each Visual Studio version goes by many names.  Conda-build sets some helpful names for these, so you can speak human terms and keep them in line.
+
+ * ``VS_VERSION``: the version number, for example ``9.0``
+ * ``VS_MAJOR``: the major version number, only.  For example, ``9``
+ * ``VS_YEAR``: the version expressed in terms of the product name.  For example, ``2008``
 
 ## Updating older .sln files
 
