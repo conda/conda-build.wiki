@@ -1,6 +1,6 @@
 On Windows, each version of Python is associated with a particular MSVC compiler.  This is because the runtimes from one compiler are generally not compatible forwards or backwards (though this is changing with VS 2015+).
 
-This page is a superset of information at https://wiki.python.org/moin/WindowsCompilers.  Extra information here is mostly of use for developing conda-build (finding where the compiler lives)
+This page is a superset of information at [https://wiki.python.org/moin/WindowsCompilers](https://linkify.me/bXaejJJ).  Extra information here is mostly of use for developing conda-build (finding where the compiler lives)
 
 ## Python 2.6-3.2: VS 2008 / VS version 9 / cl.exe version 15
 
@@ -15,7 +15,7 @@ Sources:
     - EXE paths:
       - VS90COMNTOOLS environment variable
       - C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC
-  - Microsoft Visual C++ compiler for Python 2.7 (http://www.microsoft.com/en-us/download/details.aspx?id=44266 - 83 MB)
+  - Microsoft Visual C++ compiler for Python 2.7 ([http://www.microsoft.com/en-us/download/details.aspx?id=44266](https://linkify.me/2RYKA5z) - 83 MB)
     - 32-bit and 64-bit capable by default
     - Does not include msbuild.exe - obtain from Win 7.1 SDK
     - Does not set VS90COMNTOOLS - vcvarsall.bat may not be found.  setuptools > 6 should know how to find it.
